@@ -1,0 +1,90 @@
+[gd_scene load_steps=3 format=2]
+
+[ext_resource path="res://scenes/MainGame.gd" type="Script" id=1]
+[ext_resource path="res://scenes/Player.tscn" type="PackedScene" id=2]
+
+[node name="MainGame" type="Node"]
+script = ExtResource( 1 )
+
+[node name="Background" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color( 0.4, 0.7, 0.4, 1 )
+
+[node name="Player" parent="." instance=ExtResource( 2 )]
+position = Vector2( 400, 300 )
+
+[node name="PersonSpawnTimer" type="Timer" parent="."]
+wait_time = 1.5
+
+[node name="GameTimer" type="Timer" parent="."]
+wait_time = 1.0
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="ScoreLabel" type="Label" parent="UI"]
+margin_right = 200.0
+margin_bottom = 40.0
+text = "Pasajeros: 0"
+
+[node name="TimeLabel" type="Label" parent="UI"]
+anchor_left = 1.0
+anchor_right = 1.0
+margin_left = -200.0
+margin_bottom = 40.0
+text = "Tiempo: 60"
+align = 2
+
+[node name="GameOverPanel" type="Panel" parent="UI"]
+visible = false
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -200.0
+margin_top = -150.0
+margin_right = 200.0
+margin_bottom = 150.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/GameOverPanel"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = 20.0
+margin_top = 20.0
+margin_right = -20.0
+margin_bottom = -20.0
+alignment = 1
+
+[node name="GameOverLabel" type="Label" parent="UI/GameOverPanel/VBoxContainer"]
+margin_top = 56.0
+margin_right = 360.0
+margin_bottom = 96.0
+text = "¡JUEGO TERMINADO!"
+align = 1
+valign = 1
+
+[node name="FinalScoreLabel" type="Label" parent="UI/GameOverPanel/VBoxContainer"]
+margin_top = 100.0
+margin_right = 360.0
+margin_bottom = 114.0
+text = "Puntuación Final: 0"
+align = 1
+
+[node name="HighScoreLabel" type="Label" parent="UI/GameOverPanel/VBoxContainer"]
+margin_top = 118.0
+margin_right = 360.0
+margin_bottom = 132.0
+text = "Récord: 0"
+align = 1
+
+[node name="RestartButton" type="Button" parent="UI/GameOverPanel/VBoxContainer"]
+margin_top = 136.0
+margin_right = 360.0
+margin_bottom = 156.0
+text = "JUGAR DE NUEVO"
+
+[node name="MenuButton" type="Button" parent="UI/GameOverPanel/VBoxContainer"]
+margin_top = 160.0
+margin_right = 360.0
+margin_bottom = 180.0
+text = "MENÚ PRINCIPAL"
